@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematic Best Friends Day</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:#050816;
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+#bg-animation{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    background:
+    radial-gradient(circle at 20% 20%, #4facfe 0%, transparent 25%),
+    radial-gradient(circle at 80% 30%, #ff6ec4 0%, transparent 25%),
+    radial-gradient(circle at 50% 80%, #6a11cb 0%, transparent 25%);
+    animation:moveBg 12s infinite alternate ease-in-out;
+}
+
+@keyframes moveBg{
+    0%{
+        transform:scale(1) rotate(0deg);
+    }
+    100%{
+        transform:scale(1.2) rotate(8deg);
+    }
+}
+
+/* Intro */
+
+#intro{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    animation:fade 4s forwards;
+}
+
+@keyframes fade{
+    80%{opacity:1;}
+    100%{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* Sections */
+
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:25px;
+    border-radius:20px;
+    max-width:900px;
+    text-align:center;
+}
+
+.photo{
+    display:inline-block;
+    background:white;
+    color:black;
+    padding:10px;
+    margin:10px;
+    transform:rotate(-3deg);
+}
+
+.photo img{
+    width:180px;
+    height:140px;
+    object-fit:cover;
+}
+
+.msg{
+    background:rgba(255,255,255,0.15);
+    margin:10px;
+    padding:12px;
+    border-radius:10px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+canvas{
+    display:block;
+    margin:auto;
+}
+
+audio{
+    position:fixed;
+    top:10px;
+    right:10px;
+    z-index:1000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="bg-animation"></div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="intro">
+    <h1>✨ Our Friendship Story ✨</h1>
+</div>
+
+<section>
+
+<div class="card">
+
+<h1>💙 Happy Best Friends Day 💙</h1>
+
+<p id="type"></p>
+
+<button onclick="fw()">🎆 Celebrate</button>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>💌 Hidden Letter</h2>
+
+<details>
+<summary>Open</summary>
+
+<p>
+You are one of the best parts of my life.
+Thank you for every laugh and every memory.
+</p>
+
+</details>
+
+<h2>💖 Reasons</h2>
+
+<div class="msg">You make every day brighter.</div>
+<div class="msg">You never give up on me.</div>
+<div class="msg">You create unforgettable memories.</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>📖 Flipbook Album</h2>
+
+<div class="photo">
+    <img src="./memories/1.png">
+    <br>Beginning
+</div>
+
+<div class="photo">
+    <img src="./memories/2.png">
+    <br>Fun
+</div>
+
+<div class="photo">
+    <img src="./memories/3.png">
+    <br>Forever
+</div>
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>🏆 Friendship Achievements</h2>
+
+<div class="msg">🥇 Best Laughs</div>
+<div class="msg">🌍 Adventure Team</div>
+<div class="msg">⭐ Lifetime Friends</div>
+
+<h2>🎵 Music Visualizer</h2>
+
+<canvas id="v" width="500" height="80"></canvas>
+
+</div>
+
+</section>
+
+<script>
+
+/* Typewriter */
+
+let m="A best friend is the family we choose. Thanks for every moment. 💙";
+
+let i=0;
+
+(function type(){
+
+if(i<m.length){
+
+document.getElementById("type").innerHTML+=m[i];
+
+i++;
+
+setTimeout(type,40);
+
+}
+
+})();
+
+/* Fireworks */
+
+function fw(){
+
+for(let i=0;i<120;i++){
+
+let d=document.createElement("div");
+
+d.innerHTML="✨";
+
+d.style.position="fixed";
+
+d.style.left="50%";
+
+d.style.top="50%";
+
+d.animate([
+{transform:"translate(0,0)"},
+{transform:"translate("+(Math.random()-.5)*900+"px,"+(Math.random()-.5)*900+"px)",opacity:0}
+],{
+duration:1800
+});
+
+document.body.appendChild(d);
+
+setTimeout(()=>d.remove(),1800);
+
+}
+
+}
+
+/* Music Visualizer */
+
+let c=document.getElementById("v").getContext("2d");
+
+setInterval(()=>{
+
+c.clearRect(0,0,500,80);
+
+for(let i=0;i<25;i++){
+
+let h=Math.random()*80;
+
+c.fillRect(i*20,80-h,12,h);
+
+}
+
+},150);
+
+/* Mouse Trail */
+
+document.addEventListener("mousemove",e=>{
+
+let s=document.createElement("div");
+
+s.innerHTML="🌟";
+
+s.style.position="fixed";
+
+s.style.left=e.clientX+"px";
+
+s.style.top=e.clientY+"px";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),400);
+
+});
+
+/* Floating Hearts */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML=["❤️","💙","✨","🌟"][Math.floor(Math.random()*4)];
+
+heart.style.position="fixed";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top="100vh";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+heart.style.pointerEvents="none";
+
+heart.style.zIndex="999";
+
+document.body.appendChild(heart);
+
+heart.animate([
+{transform:"translateY(0)",opacity:1},
+{transform:"translateY(-120vh)",opacity:0}
+],{
+duration:5000,
+easing:"linear"
+});
+
+setTimeout(()=>heart.remove(),5000);
+
+},300);
+
+</script>
+
+<script>
+window.onload = () => {
+    document.body.addEventListener("click", () => {
+        document.getElementById("bgMusic").play();
+    }, { once: true });
+};
+</script>
+
+</body>
+</html>
